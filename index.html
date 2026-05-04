@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mind.x.Growth — Transform Your Mind. Upgrade Your Life.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --lavender: #c8b8e8;
+    --lavender-light: #e8dff7;
+    --blush: #f5c5d5;
+    --blush-light: #fce8ef;
+    --baby-blue: #b8d4f0;
+    --baby-blue-light: #ddeeff;
+    --cream: #fdf8f2;
+    --cream-warm: #fef5e9;
+    --sage: #c8dfc8;
+    --peach: #f7d9c4;
+    --text-dark: #2a2236;
+    --text-mid: #5a4e6e;
+    --text-soft: #9a8fac;
+    --white: #ffffff;
+    --glass-bg: rgba(255,255,255,0.45);
+    --glass-border: rgba(255,255,255,0.7);
+    --shadow-soft: 0 8px 40px rgba(160,130,200,0.12);
+    --shadow-medium: 0 16px 60px rgba(160,130,200,0.18);
+    --shadow-deep: 0 32px 80px rgba(120,90,180,0.2);
+    --radius: 24px;
+    --radius-lg: 40px;
+    --radius-sm: 14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* --- CURSOR GLOW --- */
+  #cursor-glow {
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,184,232,0.22) 0%, rgba(245,197,213,0.12) 40%, transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    z-index: 9999;
+    transition: width 0.3s, height 0.3s;
+  }
+  #cursor-dot {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--lavender);
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    z-index: 10000;
+    transition: transform 0.1s, background 0.3s;
+  }
+
+  /* --- FLOATING ORBS --- */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    pointer-events: none;
+    animation: floatOrb 8s ease-in-out infinite;
+  }
+  @keyframes floatOrb {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    padding: 14px 36px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    box-shadow: 0 8px 32px rgba(160,130,200,0.15);
+    transition: all 0.3s;
+    width: min(calc(100% - 40px), 740px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .nav-logo span { color: var(--lavender); }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin-left: auto;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content:'';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--lavender), var(--blush));
+    border-radius: 2px;
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--text-dark); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--text-dark); font-weight: 600; }
+
+  /* --- PAGES --- */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* --- BUTTONS --- */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, var(--lavender) 0%, var(--blush) 100%);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 100px;
+    cursor: none;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(200,184,232,0.5);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 16px 50px rgba(200,184,232,0.6);
+  }
+  .btn-primary:hover::before { opacity: 1; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 30px;
+    background: transparent;
+    color: var(--text-mid);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border: 1.5px solid rgba(200,184,232,0.5);
+    border-radius: 100px;
+    cursor: none;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover {
+    background: rgba(200,184,232,0.1);
+    border-color: var(--lavender);
+    color: var(--text-dark);
+    transform: translateY(-2px);
+  }
+
+  /* --- GLASS CARD --- */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+  }
+  .glass-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: var(--shadow-deep);
+  }
+
+  /* --- SECTION UTILS --- */
+  section { position: relative; }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 20px; height: 2px;
+    background: linear-gradient(90deg, var(--lavender), var(--blush));
+    border-radius: 2px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+  }
+  .section-title em {
+    font-style: italic;
+    background: linear-gradient(135deg, #a070d0, #e080a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-sub {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-soft);
+    max-width: 560px;
+  }
+
+  /* --- SCROLL ANIMATIONS --- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+
+  /* ----------------------------------------
+     HOME PAGE
+  ---------------------------------------- */
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #fdf8f2 0%, #f5eeff 40%, #fce8ef 80%, #ddeeff 100%);
+    padding-top: 100px;
+  }
+  #hero .orb-1 { width: 500px; height: 500px; background: var(--lavender); top: -100px; right: -100px; animation-delay: 0s; }
+  #hero .orb-2 { width: 400px; height: 400px; background: var(--blush); bottom: -80px; left: -80px; animation-delay: 3s; }
+  #hero .orb-3 { width: 300px; height: 300px; background: var(--baby-blue); top: 40%; left: 30%; animation-delay: 1.5s; opacity: 0.3; }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(200,184,232,0.4);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 32px;
+    backdrop-filter: blur(10px);
+  }
+  .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, var(--lavender), var(--blush)); }
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 500;
+    line-height: 1.08;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+  .hero-headline .gradient-word {
+    background: linear-gradient(135deg, #9060c8 0%, #d060a0 50%, #6090d8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-soft);
+    margin-bottom: 48px;
+    max-width: 520px;
+  }
+  .hero-cta-group { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.5;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll-hint span {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--lavender), transparent);
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* WHAT IS */
+  #what-is {
+    padding: 120px 0;
+    background: var(--white);
+  }
+  .what-is-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .what-is-visual {
+    position: relative;
+    height: 420px;
+  }
+  .big-card {
+    width: 85%;
+    height: 320px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--lavender-light) 0%, var(--blush-light) 100%);
+    position: absolute;
+    top: 0; left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .big-card-inner {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.5rem;
+    opacity: 0.25;
+    font-style: italic;
+    color: var(--text-dark);
+    user-select: none;
+  }
+  .stat-chip {
+    position: absolute;
+    padding: 16px 24px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-soft);
+  }
+  .stat-chip .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    display: block;
+  }
+  .stat-chip .lbl { font-size: 0.75rem; color: var(--text-soft); font-weight: 500; }
+  .chip-a { bottom: 60px; left: 50%; animation: floatOrb 6s ease-in-out infinite; }
+  .chip-b { top: 30px; right: 0; animation: floatOrb 7s ease-in-out infinite 2s; }
+
+  /* MISSION */
+  #mission {
+    padding: 120px 0;
+    background: linear-gradient(160deg, var(--cream) 0%, var(--lavender-light) 100%);
+    overflow: hidden;
+  }
+  .mission-inner {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .mission-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-dark);
+    margin: 40px 0;
+    position: relative;
+    padding: 0 40px;
+  }
+  .mission-quote::before, .mission-quote::after {
+    content: '"';
+    font-size: 5rem;
+    line-height: 1;
+    position: absolute;
+    color: rgba(200,184,232,0.4);
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .mission-quote::before { top: -20px; left: 0; }
+  .mission-quote::after { content: '"'; bottom: -50px; right: 0; }
+  .mission-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 60px;
+  }
+  .pill {
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    border: 1.5px solid;
+    transition: all 0.3s;
+  }
+  .pill-lavender { background: var(--lavender-light); border-color: var(--lavender); color: #7050b0; }
+  .pill-blush { background: var(--blush-light); border-color: var(--blush); color: #c06080; }
+  .pill-blue { background: var(--baby-blue-light); border-color: var(--baby-blue); color: #4070b0; }
+  .pill-sage { background: #e8f5e8; border-color: var(--sage); color: #508050; }
+  .pill:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+
+  /* HOW WE HELP */
+  #how-help {
+    padding: 120px 0;
+    background: var(--white);
+  }
+  .how-header { text-align: center; margin-bottom: 64px; }
+  .how-header .section-sub { margin: 0 auto; }
+  .cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .help-card {
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .help-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--grad);
+    border-radius: 3px 3px 0 0;
+  }
+  .card-1 { --grad: linear-gradient(90deg, #c8b8e8, #f5c5d5); }
+  .card-2 { --grad: linear-gradient(90deg, #b8d4f0, #c8b8e8); }
+  .card-3 { --grad: linear-gradient(90deg, #f5c5d5, #f7d9c4); }
+  .card-icon {
+    width: 60px; height: 60px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 28px;
+  }
+  .icon-bg-1 { background: linear-gradient(135deg, var(--lavender-light), var(--blush-light)); }
+  .icon-bg-2 { background: linear-gradient(135deg, var(--baby-blue-light), var(--lavender-light)); }
+  .icon-bg-3 { background: linear-gradient(135deg, var(--blush-light), var(--peach)); }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+  }
+  .card-text { font-size: 0.9rem; line-height: 1.75; color: var(--text-soft); }
+
+  /* ----------------------------------------
+     ABOUT PAGE
+  ---------------------------------------- */
+  #about-hero {
+    padding: 160px 0 100px;
+    background: linear-gradient(160deg, #fdf8f2, #f5eeff, #fce8ef);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-hero-content { max-width: 720px; }
+  .about-story {
+    padding: 100px 0;
+    background: var(--white);
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .story-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+    line-height: 1.3;
+  }
+  .story-text p {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--text-soft);
+    margin-bottom: 24px;
+  }
+  .story-sidebar { padding-top: 20px; }
+  .sidebar-card {
+    padding: 32px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+  }
+  .sidebar-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+  .sidebar-card p { font-size: 0.88rem; line-height: 1.7; color: var(--text-soft); }
+  .sc-lavender { background: linear-gradient(135deg, var(--lavender-light), rgba(255,255,255,0.5)); border: 1px solid rgba(200,184,232,0.3); }
+  .sc-blush { background: linear-gradient(135deg, var(--blush-light), rgba(255,255,255,0.5)); border: 1px solid rgba(245,197,213,0.3); }
+  .sc-blue { background: linear-gradient(135deg, var(--baby-blue-light), rgba(255,255,255,0.5)); border: 1px solid rgba(184,212,240,0.3); }
+
+  .values-section {
+    padding: 100px 0;
+    background: linear-gradient(160deg, var(--cream), var(--lavender-light));
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .value-card {
+    padding: 36px 28px;
+    text-align: center;
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+  }
+  .value-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-deep); }
+  .value-emoji { font-size: 2rem; margin-bottom: 16px; display: block; }
+  .value-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+  .value-desc { font-size: 0.82rem; line-height: 1.65; color: var(--text-soft); }
+
+  /* ----------------------------------------
+     SERVICES PAGE
+  ---------------------------------------- */
+  #services-hero {
+    padding: 160px 0 100px;
+    background: linear-gradient(160deg, #f5eeff, #fce8ef, #ddeeff);
+    position: relative;
+    overflow: hidden;
+  }
+  .services-section {
+    padding: 100px 0;
+    background: var(--white);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 60px;
+  }
+  .service-card {
+    padding: 48px 36px;
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+    cursor: none;
+  }
+  .service-card:hover { transform: translateY(-12px) rotateX(2deg); box-shadow: var(--shadow-deep); }
+  .sc-bg-1 { background: linear-gradient(145deg, var(--lavender-light), rgba(255,255,255,0.8)); border: 1px solid rgba(200,184,232,0.4); }
+  .sc-bg-2 { background: linear-gradient(145deg, var(--blush-light), rgba(255,255,255,0.8)); border: 1px solid rgba(245,197,213,0.4); }
+  .sc-bg-3 { background: linear-gradient(145deg, var(--baby-blue-light), rgba(255,255,255,0.8)); border: 1px solid rgba(184,212,240,0.4); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(160,130,200,0.2);
+    position: absolute;
+    top: 20px; right: 28px;
+    line-height: 1;
+  }
+  .service-icon { font-size: 2rem; margin-bottom: 24px; display: block; }
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .service-desc { font-size: 0.9rem; line-height: 1.75; color: var(--text-soft); margin-bottom: 24px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .service-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(200,184,232,0.4);
+    color: var(--text-soft);
+  }
+
+  .usp-section {
+    padding: 100px 0;
+    background: linear-gradient(160deg, var(--cream), var(--lavender-light));
+  }
+  .usp-header { text-align: center; margin-bottom: 64px; }
+  .usp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .usp-card {
+    padding: 40px 32px;
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.65);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    text-align: center;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+  }
+  .usp-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-medium); }
+  .usp-icon {
+    width: 70px; height: 70px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 24px;
+  }
+  .usp-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+  .usp-text { font-size: 0.88rem; line-height: 1.7; color: var(--text-soft); }
+
+  /* ----------------------------------------
+     CONTACT PAGE
+  ---------------------------------------- */
+  #contact-hero {
+    padding: 160px 0 100px;
+    background: linear-gradient(160deg, #fdf8f2, #ddeeff, #fce8ef);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-section {
+    padding: 100px 0;
+    background: var(--white);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .contact-info p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-soft);
+    margin-bottom: 40px;
+  }
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    margin-bottom: 14px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .contact-detail:hover { transform: translateX(4px); box-shadow: var(--shadow-soft); }
+  .cd-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .cd-info span:first-child { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-soft); }
+  .cd-info span:last-child { font-size: 0.92rem; font-weight: 500; color: var(--text-dark); }
+
+  .contact-form {
+    padding: 48px 44px;
+    border-radius: var(--radius-lg);
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px);
+    box-shadow: var(--shadow-medium);
+  }
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 32px;
+  }
+  .form-group { margin-bottom: 22px; }
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 10px;
+  }
+  .form-control {
+    width: 100%;
+    padding: 14px 20px;
+    background: rgba(255,255,255,0.8);
+    border: 1.5px solid rgba(200,184,232,0.3);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+    cursor: none;
+  }
+  .form-control:focus {
+    border-color: var(--lavender);
+    box-shadow: 0 0 0 4px rgba(200,184,232,0.2);
+    transform: translateY(-1px);
+  }
+  .form-control::placeholder { color: var(--text-soft); }
+  textarea.form-control { resize: vertical; min-height: 130px; }
+
+  .testimonials-section {
+    padding: 100px 0;
+    background: linear-gradient(160deg, var(--cream), var(--lavender-light));
+  }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .testi-card {
+    padding: 36px 30px;
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.65);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+  }
+  .testi-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-medium); }
+  .testi-stars { color: #f5c842; font-size: 0.85rem; margin-bottom: 18px; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--text-dark);
+    margin-bottom: 22px;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
+  .testi-role { font-size: 0.75rem; color: var(--text-soft); }
+
+  /* --- FOOTER --- */
+  footer {
+    padding: 60px 0;
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.6);
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--lavender); }
+  .footer-tagline { font-size: 0.82rem; margin-top: 4px; }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: 0.78rem; }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 768px) {
+    nav { padding: 12px 24px; gap: 16px; }
+    .nav-links { display: none; }
+    .what-is-grid, .story-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .cards-row, .services-grid, .usp-grid, .testi-grid { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-headline { font-size: 2.8rem; }
+    .container { padding: 0 24px; }
+    .contact-form { padding: 32px 28px; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .what-is-visual { height: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor-glow"></div>
+<div id="cursor-dot"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mind<span>.</span>x<span>.</span>Growth</div>
+  <ul class="nav-links">
+    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+    <li><a href="#" class="nav-link" data-page="about">About</a></li>
+    <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- --------------------------------------
+     HOME PAGE
+-------------------------------------- -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal">
+          <span></span>
+          Personal Growth & Digital Guidance Platform
+        </div>
+        <h1 class="hero-headline reveal delay-1">
+          Transform Your <span class="gradient-word">Mind.</span><br/>
+          Upgrade Your Life.
+        </h1>
+        <p class="hero-sub reveal delay-2">
+          Build emotional strength, unshakeable clarity, and deep confidence. 
+          Mind.x.Growth is where real transformation begins — not with shortcuts, 
+          but with honest, guided, purposeful growth.
+        </p>
+        <div class="hero-cta-group reveal delay-3">
+          <a href="#" class="btn-primary nav-link" data-page="contact">Start Your Growth Journey ?</a>
+          <a href="#" class="btn-ghost nav-link" data-page="about">Learn Our Story</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- What is -->
+  <section id="what-is">
+    <div class="container">
+      <div class="what-is-grid">
+        <div>
+          <div class="section-label reveal">Who We Are</div>
+          <h2 class="section-title reveal delay-1">A sanctuary for those ready to <em>grow</em></h2>
+          <p class="section-sub reveal delay-2">
+            Mind.x.Growth is more than a platform — it's a movement. We exist to bridge 
+            the gap between where you are and who you're meant to become. Through 
+            mindset work, strategic content, and emotional clarity, we guide you step by step.
+          </p>
+          <br/><br/>
+          <a href="#" class="btn-ghost nav-link reveal delay-3" data-page="about">Discover Our Story ?</a>
+        </div>
+        <div class="what-is-visual reveal-right delay-2">
+          <div class="big-card">
+            <div class="big-card-inner">grow</div>
+          </div>
+          <div class="stat-chip chip-a glass-card">
+            <span class="num">8</span>
+            <span class="lbl">Growth Potential</span>
+          </div>
+          <div class="stat-chip chip-b glass-card">
+            <span class="num">100%</span>
+            <span class="lbl">Authentic Guidance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section id="mission">
+    <div class="container">
+      <div class="mission-inner">
+        <div class="section-label reveal">Our Mission</div>
+        <div class="mission-quote reveal delay-1">
+          We believe that real growth doesn't come from hype. It comes from honesty, 
+          clarity, and consistent inner work — one intentional day at a time.
+        </div>
+        <p class="section-sub reveal delay-2" style="margin: 0 auto 40px; text-align: center;">
+          Our mission is to make personal transformation accessible, authentic, and deeply meaningful. 
+          No toxic positivity. No empty promises. Just real guidance for real people.
+        </p>
+        <div class="mission-pills reveal delay-3">
+          <span class="pill pill-lavender">Emotional Intelligence</span>
+          <span class="pill pill-blush">Inner Clarity</span>
+          <span class="pill pill-blue">Mindset Shifts</span>
+          <span class="pill pill-sage">Authentic Growth</span>
+          <span class="pill pill-lavender">Confidence Building</span>
+          <span class="pill pill-blush">Life Direction</span>
+          <span class="pill pill-blue">Self-Awareness</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Help -->
+  <section id="how-help">
+    <div class="container">
+      <div class="how-header">
+        <div class="section-label reveal">How We Help</div>
+        <h2 class="section-title reveal delay-1">Three pillars of <em>transformation</em></h2>
+        <p class="section-sub reveal delay-2">
+          Our approach is built on three core areas that work together to create lasting change in your life.
+        </p>
+      </div>
+      <div class="cards-row">
+        <div class="help-card glass-card card-1 reveal delay-1">
+          <div class="card-icon icon-bg-1">??</div>
+          <div class="card-title">Mindset Rewiring</div>
+          <p class="card-text">
+            We help you identify limiting beliefs, break old patterns, and build 
+            a mental foundation strong enough to support the life you want. Real mindset 
+            work — not just affirmations.
+          </p>
+        </div>
+        <div class="help-card glass-card card-2 reveal delay-2">
+          <div class="card-icon icon-bg-2">??</div>
+          <div class="card-title">Emotional Clarity</div>
+          <p class="card-text">
+            Learn to understand your emotions as data, not obstacles. We guide 
+            you through emotional intelligence tools that improve your relationships, 
+            decisions, and daily peace of mind.
+          </p>
+        </div>
+        <div class="help-card glass-card card-3 reveal delay-3">
+          <div class="card-icon icon-bg-3">??</div>
+          <div class="card-title">Strategic Direction</div>
+          <p class="card-text">
+            Stop spinning your wheels. We help you align your passion, purpose, 
+            and daily actions into a clear, focused path forward — one that actually 
+            feels like <em>you</em>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">Mind<span>.</span>x<span>.</span>Growth</div>
+          <div class="footer-tagline">Transform Your Mind. Upgrade Your Life.</div>
+        </div>
+        <div class="footer-links">
+          <a href="#" class="nav-link" data-page="home">Home</a>
+          <a href="#" class="nav-link" data-page="about">About</a>
+          <a href="#" class="nav-link" data-page="services">Services</a>
+          <a href="#" class="nav-link" data-page="contact">Contact</a>
+        </div>
+        <div class="footer-copy">© 2025 Mind.x.Growth · All rights reserved</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- --------------------------------------
+     ABOUT PAGE
+-------------------------------------- -->
+<div class="page" id="page-about">
+
+  <section id="about-hero">
+    <div class="orb orb-1" style="background:var(--baby-blue); top:-80px; right:-80px;"></div>
+    <div class="orb orb-2" style="background:var(--lavender); bottom:-60px; left:-60px;"></div>
+    <div class="container">
+      <div class="about-hero-content">
+        <div class="section-label reveal">Our Story</div>
+        <h1 class="section-title reveal delay-1">
+          Born from <em>struggle.</em><br/>Built with purpose.
+        </h1>
+        <p class="section-sub reveal delay-2">
+          Mind.x.Growth wasn't created in a boardroom. It was born from lived experience — 
+          from dark seasons, unanswered questions, and the deep desire to grow into something 
+          more aligned, more authentic, and more free.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text">
+          <h3 class="reveal">Where it all began</h3>
+          <p class="reveal delay-1">
+            There was a point — a pivotal, quiet, almost invisible moment — where the question 
+            stopped being "what should I do with my life?" and became "who do I actually want to be?" 
+            That shift changed everything.
+          </p>
+          <p class="reveal delay-2">
+            Mind.x.Growth was built in that space between confusion and clarity. In the realization 
+            that most people aren't lacking information — they're lacking the right framework, 
+            the right emotional tools, and a honest mirror to help them see themselves clearly.
+          </p>
+          <p class="reveal delay-3">
+            We started creating content not to go viral — but because the conversations we needed 
+            to have weren't happening anywhere else. Honest, raw, deeply human conversations 
+            about mindset, growth, and what it actually takes to change.
+          </p>
+          <h3 class="reveal" style="margin-top:40px;">The transformation that followed</h3>
+          <p class="reveal delay-1">
+            As we committed to showing up — consistently, authentically, without pretense — 
+            something remarkable happened. Others started finding us. Not because of clever marketing, 
+            but because they recognized something real. They saw their own struggle reflected back, 
+            and they wanted to find their way through it too.
+          </p>
+          <p class="reveal delay-2">
+            That's how this became a platform. Not by design, but by resonance.
+          </p>
+        </div>
+        <div class="story-sidebar">
+          <div class="sidebar-card sc-lavender reveal delay-1">
+            <h4>?? The Turning Point</h4>
+            <p>Every transformation has a moment of decision. A quiet choice to stop surviving and start growing with intention. That moment is where Mind.x.Growth lives.</p>
+          </div>
+          <div class="sidebar-card sc-blush reveal delay-2">
+            <h4>?? Rooted in Realness</h4>
+            <p>We don't sell quick fixes or instant success. We offer honest guidance, grounded in real emotional work and practical strategy that lasts.</p>
+          </div>
+          <div class="sidebar-card sc-blue reveal delay-3">
+            <h4>? Built for You</h4>
+            <p>This platform exists for the people who feel misunderstood, stuck, or like they're playing life on someone else's terms. You belong here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values-section">
+    <div class="container">
+      <div style="text-align:center;">
+        <div class="section-label reveal">What We Stand For</div>
+        <h2 class="section-title reveal delay-1">Our Core <em>Values</em></h2>
+        <p class="section-sub reveal delay-2" style="margin: 0 auto;">
+          These aren't just words on a page. They're the principles that guide every piece of content, 
+          every strategy, and every interaction we create.
+        </p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal delay-1">
+          <span class="value-emoji">??</span>
+          <div class="value-name">Authenticity</div>
+          <p class="value-desc">We show up as we are — not as we think we should be. Real growth starts with radical honesty.</p>
+        </div>
+        <div class="value-card reveal delay-2">
+          <span class="value-emoji">??</span>
+          <div class="value-name">Growth</div>
+          <p class="value-desc">We believe in continuous, consistent evolution — not perfection, but progress that compounds.</p>
+        </div>
+        <div class="value-card reveal delay-3">
+          <span class="value-emoji">?</span>
+          <div class="value-name">Consistency</div>
+          <p class="value-desc">Transformation is built in the mundane moments. Showing up when it's hard is where character is formed.</p>
+        </div>
+        <div class="value-card reveal delay-4">
+          <span class="value-emoji">??</span>
+          <div class="value-name">Emotional Awareness</div>
+          <p class="value-desc">Your emotions are intelligent signals. We teach you to listen to them, not be ruled by them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">Mind<span>.</span>x<span>.</span>Growth</div>
+          <div class="footer-tagline">Transform Your Mind. Upgrade Your Life.</div>
+        </div>
+        <div class="footer-links">
+          <a href="#" class="nav-link" data-page="home">Home</a>
+          <a href="#" class="nav-link" data-page="about">About</a>
+          <a href="#" class="nav-link" data-page="services">Services</a>
+          <a href="#" class="nav-link" data-page="contact">Contact</a>
+        </div>
+        <div class="footer-copy">© 2025 Mind.x.Growth · All rights reserved</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- --------------------------------------
+     SERVICES PAGE
+-------------------------------------- -->
+<div class="page" id="page-services">
+
+  <section id="services-hero">
+    <div class="orb orb-1" style="background:var(--blush); top:-80px; right:-80px;"></div>
+    <div class="orb orb-2" style="background:var(--sage); bottom:-60px; left:-60px;"></div>
+    <div class="container">
+      <div style="max-width:680px;">
+        <div class="section-label reveal">What We Provide</div>
+        <h1 class="section-title reveal delay-1">
+          Services designed for <em>deep</em> transformation
+        </h1>
+        <p class="section-sub reveal delay-2">
+          We don't offer cookie-cutter packages. Every service is built around real results — 
+          practical, emotional, and strategic guidance that meets you where you are.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-section">
+    <div class="container">
+      <div class="services-grid">
+        <div class="service-card sc-bg-1 reveal delay-1">
+          <div class="service-num">01</div>
+          <span class="service-icon">?</span>
+          <div class="service-title">Personal Branding Guidance</div>
+          <p class="service-desc">
+            Your brand is the story only you can tell. We help you identify your unique voice, 
+            values, and presence — then build a brand identity that attracts the right people 
+            and opportunities, authentically.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Brand Identity</span>
+            <span class="service-tag">Voice & Tone</span>
+            <span class="service-tag">Positioning</span>
+          </div>
+        </div>
+        <div class="service-card sc-bg-2 reveal delay-2">
+          <div class="service-num">02</div>
+          <span class="service-icon">??</span>
+          <div class="service-title">Content Strategy</div>
+          <p class="service-desc">
+            Content without strategy is just noise. We build purposeful content systems that 
+            communicate your value, grow your audience, and create real connection — 
+            whether on Instagram, LinkedIn, or beyond.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Content Calendar</span>
+            <span class="service-tag">Platform Strategy</span>
+            <span class="service-tag">Storytelling</span>
+          </div>
+        </div>
+        <div class="service-card sc-bg-3 reveal delay-3">
+          <div class="service-num">03</div>
+          <span class="service-icon">??</span>
+          <div class="service-title">Mindset & Clarity Coaching</div>
+          <p class="service-desc">
+            The work that changes everything. Through guided sessions and tools, we help 
+            you dissolve self-doubt, align your actions with your values, and develop 
+            a mindset built for long-term success.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">1-on-1 Sessions</span>
+            <span class="service-tag">Emotional Tools</span>
+            <span class="service-tag">Goal Alignment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="usp-section">
+    <div class="container">
+      <div class="usp-header">
+        <div class="section-label reveal">Why Choose Us</div>
+        <h2 class="section-title reveal delay-1">Our <em>Unique</em> Approach</h2>
+        <p class="section-sub reveal delay-2" style="margin: 0 auto;">
+          In a world full of noise and fake motivation, we stand for something different.
+        </p>
+      </div>
+      <div class="usp-grid">
+        <div class="usp-card reveal delay-1">
+          <div class="usp-icon icon-bg-1">???</div>
+          <div class="usp-title">Real Talk, Not Fake Motivation</div>
+          <p class="usp-text">
+            We skip the hollow hype and get real. No toxic positivity, no performative hustle — 
+            just honest conversations about what growth actually requires.
+          </p>
+        </div>
+        <div class="usp-card reveal delay-2">
+          <div class="usp-icon icon-bg-2">??</div>
+          <div class="usp-title">Practical + Emotional Guidance</div>
+          <p class="usp-text">
+            We blend practical strategy with emotional intelligence. Because lasting change 
+            requires both — a clear plan AND the inner work to actually follow through.
+          </p>
+        </div>
+        <div class="usp-card reveal delay-3">
+          <div class="usp-icon icon-bg-3">??</div>
+          <div class="usp-title">Long-Term Growth, Not Shortcuts</div>
+          <p class="usp-text">
+            Quick fixes fade. We're here for the long game — building habits, mindsets, 
+            and systems that compound over time and create sustainable, meaningful change.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 80px 0; background: var(--white); text-align: center;">
+    <div class="container">
+      <div class="section-title reveal" style="margin-bottom:20px;">Ready to start your <em>journey</em>?</div>
+      <p class="section-sub reveal delay-1" style="margin: 0 auto 40px;">
+        Every transformation begins with a single step. Let's take that step together.
+      </p>
+      <div class="reveal delay-2">
+        <a href="#" class="btn-primary nav-link" data-page="contact">Work With Us ?</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">Mind<span>.</span>x<span>.</span>Growth</div>
+          <div class="footer-tagline">Transform Your Mind. Upgrade Your Life.</div>
+        </div>
+        <div class="footer-links">
+          <a href="#" class="nav-link" data-page="home">Home</a>
+          <a href="#" class="nav-link" data-page="about">About</a>
+          <a href="#" class="nav-link" data-page="services">Services</a>
+          <a href="#" class="nav-link" data-page="contact">Contact</a>
+        </div>
+        <div class="footer-copy">© 2025 Mind.x.Growth · All rights reserved</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- --------------------------------------
+     CONTACT PAGE
+-------------------------------------- -->
+<div class="page" id="page-contact">
+
+  <section id="contact-hero">
+    <div class="orb orb-1" style="background:var(--peach); top:-80px; right:-80px;"></div>
+    <div class="orb orb-2" style="background:var(--baby-blue); bottom:-60px; left:-60px;"></div>
+    <div class="container">
+      <div style="max-width:680px;">
+        <div class="section-label reveal">Get In Touch</div>
+        <h1 class="section-title reveal delay-1">
+          Let's grow <em>together.</em>
+        </h1>
+        <p class="section-sub reveal delay-2">
+          Whether you're ready to work together, have a question, or just want to say hello — 
+          we'd love to hear from you. Every connection starts with a conversation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <h3 class="reveal">We're here for <em style="font-style:italic; background:linear-gradient(135deg,#9060c8,#d060a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">real</em> conversations</h3>
+          <p class="reveal delay-1">
+            Not sales pitches, not automated sequences. When you reach out to Mind.x.Growth, 
+            you hear from real humans who genuinely care about your growth. We respond 
+            thoughtfully, because that's the standard we hold ourselves to.
+          </p>
+          <div class="contact-detail reveal delay-2">
+            <div class="cd-icon icon-bg-1">??</div>
+            <div class="cd-info">
+              <span>Instagram</span>
+              <span>@mind.x.growth</span>
+            </div>
+          </div>
+          <div class="contact-detail reveal delay-3">
+            <div class="cd-icon icon-bg-2">??</div>
+            <div class="cd-info">
+              <span>Email</span>
+              <span>mindxgrowth@gmail.com</span>
+            </div>
+          </div>
+          <div class="contact-detail reveal delay-4">
+            <div class="cd-icon icon-bg-3">??</div>
+            <div class="cd-info">
+              <span>Response Time</span>
+              <span>Within 24–48 hours</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form reveal-right delay-2">
+          <div class="form-title">Send us a message</div>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" class="form-control" placeholder="What should we call you?"/>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" placeholder="your@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>What's on your mind?</label>
+            <textarea class="form-control" placeholder="Share what you're working through, what you're looking for, or simply say hello..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%; justify-content:center;" onclick="handleSubmit(this)">
+            Let's Grow Together ?
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials-section">
+    <div class="container">
+      <div style="text-align:center;">
+        <div class="section-label reveal">Voices of Growth</div>
+        <h2 class="section-title reveal delay-1">Real People. <em>Real Shifts.</em></h2>
+        <p class="section-sub reveal delay-2" style="margin: 0 auto;">
+          The most meaningful measure of our work is the change it creates in real lives.
+        </p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal delay-1">
+          <div class="testi-stars">?????</div>
+          <p class="testi-text">
+            "I came in feeling completely lost — no direction, no confidence. What I got back 
+            was clarity I didn't know was possible. This is the real thing."
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,var(--lavender),var(--blush));">A</div>
+            <div>
+              <div class="testi-name">Ananya R.</div>
+              <div class="testi-role">Content Creator</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal delay-2">
+          <div class="testi-stars">?????</div>
+          <p class="testi-text">
+            "The content strategy work completely changed how I show up online. 
+            I finally feel like my brand actually reflects who I am. 
+            Genuinely life-changing guidance."
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,var(--baby-blue),var(--lavender));">K</div>
+            <div>
+              <div class="testi-name">Karan M.</div>
+              <div class="testi-role">Entrepreneur</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal delay-3">
+          <div class="testi-stars">?????</div>
+          <p class="testi-text">
+            "What sets Mind.x.Growth apart is that they don't just tell you what to do — 
+            they help you understand why you weren't doing it. 
+            The mindset work is transformative."
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,var(--blush),var(--peach));">S</div>
+            <div>
+              <div class="testi-name">Shreya T.</div>
+              <div class="testi-role">Student & Aspiring Coach</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">Mind<span>.</span>x<span>.</span>Growth</div>
+          <div class="footer-tagline">Transform Your Mind. Upgrade Your Life.</div>
+        </div>
+        <div class="footer-links">
+          <a href="#" class="nav-link" data-page="home">Home</a>
+          <a href="#" class="nav-link" data-page="about">About</a>
+          <a href="#" class="nav-link" data-page="services">Services</a>
+          <a href="#" class="nav-link" data-page="contact">Contact</a>
+        </div>
+        <div class="footer-copy">© 2025 Mind.x.Growth · All rights reserved</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // -- CURSOR GLOW --
+  const glow = document.getElementById('cursor-glow');
+  const dot = document.getElementById('cursor-dot');
+  let mx = 0, my = 0, gx = 0, gy = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px';
+    dot.style.top = my + 'px';
+  });
+  (function animGlow() {
+    gx += (mx - gx) * 0.08;
+    gy += (my - gy) * 0.08;
+    glow.style.left = gx + 'px';
+    glow.style.top = gy + 'px';
+    requestAnimationFrame(animGlow);
+  })();
+  document.querySelectorAll('a, button, input, textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => { dot.style.transform = 'translate(-50%,-50%) scale(2.5)'; dot.style.background = 'var(--blush)'; });
+    el.addEventListener('mouseleave', () => { dot.style.transform = 'translate(-50%,-50%) scale(1)'; dot.style.background = 'var(--lavender)'; });
+  });
+
+  // -- PAGE NAV --
+  function navigateTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l => {
+      l.classList.toggle('active', l.dataset.page === pageId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(initReveal, 100);
+  }
+  document.addEventListener('click', e => {
+    const link = e.target.closest('.nav-link');
+    if (link && link.dataset.page) {
+      e.preventDefault();
+      navigateTo(link.dataset.page);
+    }
+  });
+
+  // -- SCROLL REVEAL --
+  function initReveal() {
+    const activePage = document.querySelector('.page.active');
+    if (!activePage) return;
+    const els = activePage.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    els.forEach(el => observer.observe(el));
+  }
+  initReveal();
+
+  // -- 3D TILT on service cards --
+  document.addEventListener('mousemove', e => {
+    document.querySelectorAll('.service-card, .help-card').forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) / rect.width;
+      const dy = (e.clientY - cy) / rect.height;
+      if (Math.abs(dx) < 0.7 && Math.abs(dy) < 0.7) {
+        card.style.transform = `perspective(800px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) translateY(-8px)`;
+        card.style.boxShadow = `${-dx * 20}px ${-dy * 20}px 60px rgba(160,130,200,0.2)`;
+      } else {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+      }
+    });
+  });
+
+  // -- FORM SUBMIT --
+  function handleSubmit(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '? Message Sent!';
+    btn.style.background = 'linear-gradient(135deg, #90c8a0, #60b890)';
+    setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 3000);
+  }
+
+  // -- SMOOTH SCROLL FADE for nav --
+  document.querySelectorAll('.nav-links a, .footer-links a').forEach(a => {
+    if (a.dataset.page) {
+      a.addEventListener('click', e => { e.preventDefault(); navigateTo(a.dataset.page); });
+    }
+  });
+</script>
+</body>
+</html>
